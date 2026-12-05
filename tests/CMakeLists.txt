@@ -10,7 +10,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable( gtest )
 
-target_link_libraries( envParamsTests PRIVATE GTest::gtest env )
+target_link_libraries( envParamsTests PRIVATE GTest::gtest envParams )
 
 include(GoogleTest)
 

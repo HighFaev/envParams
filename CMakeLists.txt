@@ -2,9 +2,10 @@ cmake_minimum_required( VERSION 3.21 )
 
 project( envParams LANGUAGES CXX )
 
+add_library( envParams )
 add_library( envParams::envParams ALIAS envParams )
 
-target_compile_features( envParams PRIVATE cxx_std_20 )
+target_compile_features( envParams PUBLIC cxx_std_20 )
 
 target_include_directories(envParams PUBLIC headers)
 
