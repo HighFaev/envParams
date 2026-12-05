@@ -38,4 +38,9 @@ std::string_view envParams::operator[]( std::string paramName ) const
     throw std::runtime_error( std::format( "Parametr - {} is unknown!", paramName ) );
 }
 
+const std::map< std::string, std::string >& envParams::params() const
+{
+    return m_params;
+}
+
 } //namespace env

@@ -1,9 +1,19 @@
-cmake_minimum_required( VERSION 3.11 )
+cmake_minimum_required( VERSION 3.21 )
 
-add_library(env)
+project( envParams LANGUAGES CXX )
 
-target_compile_features( env PRIVATE cxx_std_20 )
+add_library( envParams::envParams ALIAS envParams )
 
-target_include_directories(env PUBLIC headers)
+target_compile_features( envParams PRIVATE cxx_std_20 )
 
-target_sources(env PRIVATE src/envParams.cpp)
+target_include_directories(envParams PUBLIC headers)
+
+target_sources(envParams PRIVATE src/envParams.cpp)
+
+#tests
+option( ENVPARAMS_TESTS_ENABLED "Build envParams tests" ${PROJECT_IS_TOP_LEVEL} )
+
+if( ENVPARAMS_TESTS_ENABLED )
+    enable_testing()
+    add_subdirectory( tests )
+endif()
